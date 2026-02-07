@@ -1,0 +1,190 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  name            String?
+  avatar          String?
+  bio             String?
+  isVerified      Boolean  @default(false)
+  reputationScore Float    @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  algorithms      Algorithm[]
+  purchases       Purchase[]
+  reviews         Review[]
+  apiKeys         ApiKey[]
+}
+
+model Algorithm {
+  id                String   @id @default(cuid())
+  title             String
+  description       String
+  detailedDescription String?
+  category          AlgorithmCategory
+  tags              String   // JSON string array of tags
+  language          String   // Python, JavaScript, etc.
+  inputFormat       String?  // JSON schema or description
+  outputFormat      String?  // JSON schema or description
+  price             Float    // Base price
+  licenseType       LicenseType @default(ONE_TIME)
+  codeUrl           String?  // For downloadable algorithms
+  apiEndpoint       String?  // For hosted algorithms
+  demoUrl           String?  // For demo/sandbox access
+  isVerified        Boolean  @default(false)
+  isActive          Boolean  @default(true)
+  downloadCount     Int      @default(0)
+  viewCount         Int      @default(0)
+  averageRating     Float    @default(0)
+  totalReviews      Int      @default(0)
+  performanceMetrics String? // JSON with backtest results, benchmarks
+  creatorId         String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  // Relations
+  creator           User       @relation(fields: [creatorId], references: [id])
+  purchases         Purchase[]
+  reviews           Review[]
+  pricingTiers      PricingTier[]
+  usageLogs         UsageLog[]
+}
+
+model PricingTier {
+  id           String       @id @default(cuid())
+  algorithmId  String
+  name         String       // e.g., "Basic", "Pro", "Enterprise"
+  price        Float
+  type         PricingType  // ONE_TIME, SUBSCRIPTION, USAGE_BASED
+  features     String     // JSON string array of features
+  apiCallLimit Int?         // For usage-based pricing
+  duration     Int?         // For time-based licenses (days)
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  
+  // Relations
+  algorithm    Algorithm    @relation(fields: [algorithmId], references: [id])
+  purchases    Purchase[]
+}
+
+model Purchase {
+  id            String      @id @default(cuid())
+  userId        String
+  algorithmId   String
+  pricingTierId String
+  amount        Float
+  currency      String      @default("USD")
+  status        PurchaseStatus @default(PENDING)
+  licenseKey    String?     // Generated license key
+  expiresAt     DateTime?   // For time-based licenses
+  apiCallCount  Int         @default(0)
+  apiCallLimit  Int?        // From pricing tier
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  // Relations
+  user          User        @relation(fields: [userId], references: [id])
+  algorithm     Algorithm   @relation(fields: [algorithmId], references: [id])
+  pricingTier   PricingTier @relation(fields: [pricingTierId], references: [id])
+  usageLogs     UsageLog[]
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  userId      String
+  algorithmId String
+  rating      Int      // 1-5 stars
+  title       String?
+  content     String
+  isVerified  Boolean  @default(false) // Verified purchase
+  helpfulCount Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  user        User      @relation(fields: [userId], references: [id])
+  algorithm   Algorithm @relation(fields: [algorithmId], references: [id])
+}
+
+model ApiKey {
+  id         String   @id @default(cuid())
+  userId     String
+  name       String
+  key        String   @unique // Generated API key
+  isActive   Boolean  @default(true)
+  callCount  Int      @default(0)
+  callLimit  Int?
+  expiresAt  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  // Relations
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model UsageLog {
+  id           String   @id @default(cuid())
+  purchaseId   String
+  algorithmId  String
+  userId       String
+  apiEndpoint  String?
+  input        String?  // JSON input
+  output       String?  // JSON output
+  executionTime Int?    // in milliseconds
+  status       String   // SUCCESS, ERROR
+  errorMessage String?
+  createdAt    DateTime @default(now())
+  
+  // Relations
+  purchase     Purchase @relation(fields: [purchaseId], references: [id])
+  algorithm    Algorithm @relation(fields: [algorithmId], references: [id])
+}
+
+enum AlgorithmCategory {
+  TRADING_FINANCE
+  MACHINE_LEARNING
+  DATA_PROCESSING
+  SECURITY_FRAUD
+  OPTIMIZATION_SCHEDULING
+  ANALYTICS_FORECASTING
+  NLP_VISION
+  GENERAL
+}
+
+enum LicenseType {
+  ONE_TIME
+  SUBSCRIPTION
+  USAGE_BASED
+  TIME_BASED
+}
+
+enum PricingType {
+  ONE_TIME
+  SUBSCRIPTION_MONTHLY
+  SUBSCRIPTION_YEARLY
+  USAGE_BASED
+}
+
+enum PurchaseStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  EXPIRED
+}
