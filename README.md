@@ -1,141 +1,397 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🚀 AlgoMarket - Algorithms Marketplace Platform
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+> **Turn algorithms into assets** - The premier marketplace where developers, quants, traders, data scientists, and AI builders can buy, sell, and license premium algorithms.
 
-## ✨ Technology Stack
+## 📋 Table of Contents
 
-This scaffold provides a robust foundation built with:
+- [🌟 Features](#-features)
+- [🏗️ Architecture](#️-architecture)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🚀 Quick Start](#-quick-start)
+- [📁 Project Structure](#-project-structure)
+- [🔧 Development](#-development)
+- [📚 API Documentation](#-api-documentation)
+- [🤖 AI Features](#-ai-features)
+- [💰 Business Model](#-business-model)
+- [🎯 Target Users](#-target-users)
+- [🔐 Security](#-security)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+## 🌟 Features
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 🔍 **Smart Discovery**
+- **AI-Powered Algorithm Matcher**: Describe your problem and get intelligent recommendations
+- **Advanced Search & Filtering**: Search by category, language, price, and more
+- **Category Browsing**: 8 major algorithm categories with specialized content
+- **Real-time Recommendations**: Personalized algorithm suggestions
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### 💼 **Marketplace Features**
+- **Verified Algorithms**: Quality-checked and performance-verified algorithms
+- **Multiple Pricing Models**: One-time, subscription, usage-based, and time-based licensing
+- **Performance Metrics**: Detailed backtest results and benchmarks
+- **Reviews & Ratings**: Community-driven quality assurance
+- **Demo Access**: Test algorithms before purchasing
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+### 🛡️ **Trust & Security**
+- **Creator Verification**: Verified badges for trusted sellers
+- **Performance Tracking**: Real-time usage and performance analytics
+- **Secure Transactions**: Safe payment processing and license management
+- **Code Protection**: Watermarked and secured algorithm distribution
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+### 🤖 **AI-Powered Features**
+- **Intelligent Matching**: Smart algorithm recommendations based on your needs
+- **Natural Language Processing**: Understand complex requirements
+- **Risk Analysis**: AI-powered risk assessment for trading algorithms
+- **Automated Testing**: Sandbox environment for algorithm testing
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+## 🏗️ Architecture
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │    Backend      │    │   Database      │
+│   (Next.js)     │◄──►│   (API Routes)  │◄──►│  (Prisma/SQLite)│
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         │              ┌─────────────────┐              │
+         └──────────────►│  AI Services    │◄─────────────┘
+                        │ (Matcher/ML)    │
+                        └─────────────────┘
+```
 
-## 🎯 Why This Scaffold?
+## 🛠️ Tech Stack
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+### **Frontend**
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4
+- **UI Components**: shadcn/ui (New York style)
+- **Icons**: Lucide React
+- **State Management**: Zustand + TanStack Query
+
+### **Backend**
+- **API**: Next.js API Routes
+- **Database**: Prisma ORM with SQLite
+- **Authentication**: NextAuth.js v4 (ready for implementation)
+- **File Storage**: Ready for cloud integration
+
+### **AI & ML**
+- **AI Matcher**: Custom recommendation engine
+- **Natural Language Processing**: Keyword extraction and analysis
+- **Scoring Algorithm**: Multi-factor relevance matching
+
+### **Development Tools**
+- **Package Manager**: Bun
+- **Code Quality**: ESLint + TypeScript
+- **Database**: Prisma Studio
+- **Deployment**: Vercel-ready
 
 ## 🚀 Quick Start
 
-```bash
-# Install dependencies
-bun install
+### **Prerequisites**
+- Node.js 18+ or Bun
+- Git
 
-# Start development server
-bun run dev
+### **Installation**
 
-# Build for production
-bun run build
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/jitenkr2030/AlgoMarket.git
+   cd AlgoMarket
+   ```
 
-# Start production server
-bun start
-```
+2. **Install dependencies**
+   ```bash
+   bun install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Configure your environment variables:
+   ```env
+   DATABASE_URL="file:./db/custom.db"
+   NEXTAUTH_URL="http://localhost:3000"
+   NEXTAUTH_SECRET="your-secret-key"
+   ```
 
-## 🤖 Powered by Z.ai
+4. **Set up the database**
+   ```bash
+   bun run db:push
+   ```
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+5. **Seed the database (optional)**
+   ```bash
+   bun run seed.ts
+   ```
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+6. **Start the development server**
+   ```bash
+   bun run dev
+   ```
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+7. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 📁 Project Structure
 
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+AlgoMarket/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── api/               # API routes
+│   │   │   ├── algorithms/    # Algorithm CRUD APIs
+│   │   │   ├── categories/    # Category APIs
+│   │   │   └── ai/           # AI-powered features
+│   │   ├── browse/           # Algorithm browsing page
+│   │   ├── globals.css       # Global styles
+│   │   ├── layout.tsx        # Root layout
+│   │   └── page.tsx          # Landing page
+│   ├── components/           # Reusable components
+│   │   └── ui/              # shadcn/ui components
+│   └── lib/                 # Utility libraries
+│       └── db.ts            # Database client
+├── prisma/
+│   └── schema.prisma        # Database schema
+├── public/                  # Static assets
+├── db/                      # Database files
+├── seed.ts                  # Database seeding script
+└── README.md               # This file
 ```
 
-## 🎨 Available Features & Components
+## 🔧 Development
 
-This scaffold includes a comprehensive set of modern web development tools:
+### **Available Scripts**
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+```bash
+# Development
+bun run dev          # Start development server
+bun run build        # Build for production
+bun run start        # Start production server
+bun run lint         # Run ESLint
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+# Database
+bun run db:push      # Push schema to database
+bun run db:studio    # Open Prisma Studio
+bun run db:seed      # Seed database with sample data
+```
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+### **Database Management**
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+```bash
+# View database
+bun run db:studio
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+# Reset database
+rm -rf db/custom.db
+bun run db:push
+bun run seed.ts
 
-## 🤝 Get Started with Z.ai
+# Schema changes
+# Edit prisma/schema.prisma
+bun run db:push
+```
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+## 📚 API Documentation
+
+### **Algorithm APIs**
+
+#### **GET /api/algorithms**
+Fetch algorithms with filtering and pagination.
+
+```typescript
+// Query parameters
+{
+  category?: "TRADING_FINANCE" | "MACHINE_LEARNING" | "DATA_PROCESSING" | "SECURITY_FRAUD" | "OPTIMIZATION_SCHEDULING" | "ANALYTICS_FORECASTING" | "NLP_VISION" | "GENERAL"
+  search?: string
+  page?: number
+  limit?: number
+  sortBy?: "createdAt" | "price" | "averageRating" | "downloadCount"
+  sortOrder?: "asc" | "desc"
+}
+
+// Response
+{
+  algorithms: Algorithm[]
+  pagination: {
+    page: number
+    limit: number
+    total: number
+    pages: number
+  }
+}
+```
+
+#### **POST /api/algorithms**
+Create a new algorithm.
+
+```typescript
+// Request body
+{
+  title: string
+  description: string
+  category: AlgorithmCategory
+  tags: string[]
+  language: string
+  price: number
+  licenseType: LicenseType
+  // ... other fields
+}
+```
+
+#### **GET /api/algorithms/[id]**
+Get detailed information about a specific algorithm.
+
+### **AI APIs**
+
+#### **POST /api/ai/matcher**
+Get AI-powered algorithm recommendations.
+
+```typescript
+// Request body
+{
+  problem: string
+  budget?: number
+  experience?: "beginner" | "intermediate" | "advanced"
+  timeline?: string
+}
+
+// Response
+{
+  matches: Algorithm[]
+  summary: string
+}
+```
+
+### **Category APIs**
+
+#### **GET /api/categories**
+Get all available categories.
+
+```typescript
+// Response
+{
+  categories: {
+    id: string
+    name: string
+    description: string
+    icon: string
+    color: string
+  }[]
+}
+```
+
+## 🤖 AI Features
+
+### **Algorithm Matcher**
+Our AI-powered matcher analyzes your requirements and suggests the most relevant algorithms:
+
+1. **Keyword Extraction**: Identifies key concepts from your description
+2. **Category Matching**: Maps requirements to appropriate categories
+3. **Content Analysis**: Analyzes algorithm descriptions and tags
+4. **Scoring Algorithm**: Ranks algorithms by relevance
+5. **Personalization**: Considers your preferences and budget
+
+### **Smart Recommendations**
+- **Multi-factor scoring**: Category, content, rating, popularity, price
+- **Natural language understanding**: Processes complex requirements
+- **Real-time matching**: Instant recommendations as you type
+- **Explainable AI**: Shows why each algorithm was recommended
+
+## 💰 Business Model
+
+### **Revenue Streams**
+1. **Commission Fees**: 20% commission on algorithm sales
+2. **Subscription Plans**: Pro features for sellers ($29/month)
+3. **API Usage**: Pay-per-call for hosted algorithms
+4. **Featured Listings**: Promoted algorithm placements
+5. **Enterprise Solutions**: White-label marketplace options
+
+### **Pricing Tiers**
+- **Basic**: Standard listing with basic support
+- **Pro**: Enhanced visibility, analytics, and priority support
+- **Enterprise**: Custom solutions, dedicated infrastructure
+
+### **Creator Benefits**
+- **80% Revenue Share**: Creators keep 80% of sales
+- **Passive Income**: Earn from recurring subscriptions
+- **Analytics Dashboard**: Track performance and earnings
+- **Marketing Support**: Featured placements and promotions
+
+## 🎯 Target Users
+
+### **Primary Users**
+1. **Retail Traders**: Access to professional trading algorithms
+2. **Algorithm Developers**: Monetize their code and expertise
+3. **Data Scientists**: Find and sell ML models and data tools
+4. **Quantitative Analysts**: Share and monetize trading strategies
+
+### **Secondary Users**
+1. **Startups**: Cost-effective access to specialized algorithms
+2. **Students**: Learn from real-world algorithm implementations
+3. **Enterprise Teams**: Private algorithm marketplaces
+4. **Researchers**: Access to cutting-edge algorithms
+
+## 🔐 Security
+
+### **Data Protection**
+- **Encrypted Storage**: Sensitive data encrypted at rest
+- **Secure API**: HTTPS-only API with rate limiting
+- **Input Validation**: Comprehensive input sanitization
+- **SQL Injection Prevention**: Parameterized queries via Prisma
+
+### **Code Protection**
+- **License Management**: Secure license key generation
+- **Watermarking**: Unique identifiers in distributed code
+- **Access Control**: Role-based permissions
+- **Audit Logging**: Complete activity tracking
+
+### **Payment Security**
+- **Secure Processing**: PCI-compliant payment handling
+- **Fraud Detection**: AI-powered fraud prevention
+- **Dispute Resolution**: Clear policies and procedures
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+
+### **Development Workflow**
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+### **Code Standards**
+- Follow TypeScript best practices
+- Use ESLint for code quality
+- Write meaningful commit messages
+- Update documentation as needed
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **Next.js Team**: For the amazing framework
+- **Prisma**: For the excellent ORM
+- **shadcn/ui**: For the beautiful component library
+- **Tailwind CSS**: For the utility-first CSS framework
+- **Vercel**: For the hosting platform
+
+## 📞 Contact
+
+- **Website**: [algomarket.dev](https://algomarket.dev)
+- **Email**: hello@algomarket.dev
+- **Twitter**: [@AlgoMarket](https://twitter.com/algomarket)
+- **GitHub**: [AlgoMarket](https://github.com/jitenkr2030/AlgoMarket)
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+<div align="center">
+  <p>Made with ❤️ by the AlgoMarket Team</p>
+  <p>🚀 Turn algorithms into assets</p>
+</div>
